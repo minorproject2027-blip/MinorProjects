@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neura — Mechanisms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body" data-page="causes">
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <div class="scan-beam" aria-hidden="true"></div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" id="menuClose" aria-label="Close menu">×</button>
+        <a href="home.html" class="sidebar-brand">
+            <span class="sidebar-brand-mark">N.E.U.R.A</span>
+            <span class="sidebar-brand-sub">Neural Evaluation &amp; Unified Response Assistant</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Site">
+            <a href="home.html">Home</a>
+            <a href="overview.html">Overview</a>
+            <a href="symptoms.html">Symptoms</a>
+            <a href="causes.html" class="is-active">Mechanisms</a>
+            <a href="lab.html">Imaging Lab</a>
+            <a href="diagnostics.html">Diagnostics</a>
+        </nav>
+    </aside>
+
+    <div class="main-with-sidebar">
+        <header class="app-topbar">
+            <button type="button" class="menu-open-btn" id="menuOpen">Menu</button>
+            <span class="topbar-spacer"></span>
+            <button type="button" class="voice-toggle" id="voiceToggle" title="Toggle voice narration" aria-pressed="true">
+                <span class="voice-led"></span>
+                Voice ON
+            </button>
+        </header>
+
+        <main>
+            <section class="section content-section page-block" data-scroll-label="Why strokes happen" data-scroll-id="cause-main" data-scroll-voice="Mechanisms. Here you can understand why strokes happen: blocked blood flow versus bleeding in the brain.">
+                <div class="section-header">
+                    <span class="section-index">03</span>
+                    <h2>Why strokes happen</h2>
+                    <p class="section-tag">Mechanisms at a glance</p>
+                </div>
+                <div class="panel glass">
+                    <p>
+                        Most strokes are <strong>ischemic</strong> (blocked blood flow) or <strong>hemorrhagic</strong> (bleeding in the brain).
+                        Risk factors include high blood pressure, atrial fibrillation, diabetes, smoking, and age. Neura explains patterns —
+                        it does not replace imaging, labs, or a physician.
+                    </p>
+                    <div class="cause-split">
+                        <div>
+                            <h3>Ischemic</h3>
+                            <p>A clot limits oxygen delivery; hospital teams use protocols you may have heard of in stroke centers.</p>
+                        </div>
+                        <div>
+                            <h3>Hemorrhagic</h3>
+                            <p>Bleeding raises pressure inside the skull; treatment paths differ — always follow emergency guidance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>© 2026 N.E.U.R.A · Educational UI · Not for clinical use</p>
+        </footer>
+    </div>
+
+    <div class="floating-assistant" id="floatingAssistant" aria-hidden="true">
+        <div class="floating-sphere-wrap">
+            <div class="floating-ring" aria-hidden="true"></div>
+            <div class="floating-sphere" id="floatingSphere"></div>
+        </div>
+        <p class="floating-caption" id="floatingCaption">Neura</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

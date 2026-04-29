@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neura — Imaging Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body" data-page="lab">
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <div class="scan-beam" aria-hidden="true"></div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" id="menuClose" aria-label="Close menu">×</button>
+        <a href="home.html" class="sidebar-brand">
+            <span class="sidebar-brand-mark">N.E.U.R.A</span>
+            <span class="sidebar-brand-sub">Neural Evaluation &amp; Unified Response Assistant</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Site">
+            <a href="home.html">Home</a>
+            <a href="overview.html">Overview</a>
+            <a href="symptoms.html">Symptoms</a>
+            <a href="causes.html">Mechanisms</a>
+            <a href="lab.html" class="is-active">Imaging Lab</a>
+            <a href="diagnostics.html">Diagnostics</a>
+        </nav>
+    </aside>
+
+    <div class="main-with-sidebar">
+        <header class="app-topbar">
+            <button type="button" class="menu-open-btn" id="menuOpen">Menu</button>
+            <span class="topbar-spacer"></span>
+            <button type="button" class="voice-toggle" id="voiceToggle" title="Toggle voice narration" aria-pressed="true">
+                <span class="voice-led"></span>
+                Voice ON
+            </button>
+        </header>
+
+        <main>
+            <section class="section lab-section page-block" data-scroll-label="Neural imaging lab" data-scroll-id="lab-main" data-scroll-voice="Neural imaging laboratory. Upload a CT scan image, run analysis, and review results on the Diagnostics page.">
+                <div class="section-header">
+                    <span class="section-index">04</span>
+                    <h2>Neural imaging laboratory</h2>
+                    <p class="section-tag">Upload · Spring bridge · Model inference</p>
+                </div>
+
+                <div class="lab-grid">
+                    <aside class="lab-sidebar glass">
+                        <h3 class="lab-sidebar-title">Lab status</h3>
+                        <ul class="lab-status-list">
+                            <li id="labStatusBridge"><span class="status-dot warn"></span><span class="lab-status-msg"> Spring bridge (8080): checking…</span></li>
+                            <li><span class="status-dot on"></span><span class="lab-status-msg"> Local image preview</span></li>
+                            <li id="labStatusMl"><span class="status-dot warn"></span><span class="lab-status-msg"> ML service (Flask 5000): start app.py</span></li>
+                        </ul>
+                        <p class="lab-note">Run Flask in <code>ml-model</code>, then Spring Boot in <code>stroke</code>. Open this app via <code>http://localhost:8080/lab.html</code>.</p>
+                    </aside>
+
+                    <div class="lab-console glass">
+                        <div class="console-header">
+                            <span class="console-title">Patient channel</span>
+                            <span class="console-badge" id="labBadge">IDLE</span>
+                        </div>
+
+                        <label class="field">
+                            <span>Patient name</span>
+                            <input type="text" placeholder="Enter identifier" id="name" autocomplete="name">
+                        </label>
+                        <label class="field">
+                            <span>Age</span>
+                            <input type="number" placeholder="Years" id="age" min="0" max="120">
+                        </label>
+                        <label class="field">
+                            <span>Gender</span>
+                            <select id="gender">
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </label>
+
+                        <div class="upload-zone" id="uploadZone">
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                            <div class="upload-inner" onclick="triggerUpload()">
+                                <div class="upload-icon" aria-hidden="true"></div>
+                                <p><strong>Deploy scan</strong> — click or drop brain imaging (preview)</p>
+                                <span class="upload-filename" id="fileName">No file staged</span>
+                            </div>
+                        </div>
+
+                        <img id="preview" class="scan-preview" alt="Scan preview">
+
+                        <button type="button" class="btn btn-primary btn-block analyze-btn" id="analyzeBtn" onclick="analyze()">Run CT scan analysis</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>© 2026 N.E.U.R.A · Educational UI · Not for clinical use</p>
+        </footer>
+    </div>
+
+    <div class="floating-assistant" id="floatingAssistant" aria-hidden="true">
+        <div class="floating-sphere-wrap">
+            <div class="floating-ring" aria-hidden="true"></div>
+            <div class="floating-sphere" id="floatingSphere"></div>
+        </div>
+        <p class="floating-caption" id="floatingCaption">Neura</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

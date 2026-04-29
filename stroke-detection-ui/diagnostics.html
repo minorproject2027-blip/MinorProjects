@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neura — Diagnostics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body" data-page="diagnostics">
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <div class="scan-beam" aria-hidden="true"></div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" id="menuClose" aria-label="Close menu">×</button>
+        <a href="home.html" class="sidebar-brand">
+            <span class="sidebar-brand-mark">N.E.U.R.A</span>
+            <span class="sidebar-brand-sub">Neural Evaluation &amp; Unified Response Assistant</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Site">
+            <a href="home.html">Home</a>
+            <a href="overview.html">Overview</a>
+            <a href="symptoms.html">Symptoms</a>
+            <a href="causes.html">Mechanisms</a>
+            <a href="lab.html">Imaging Lab</a>
+            <a href="diagnostics.html" class="is-active">Diagnostics</a>
+        </nav>
+    </aside>
+
+    <div class="main-with-sidebar">
+        <header class="app-topbar">
+            <button type="button" class="menu-open-btn" id="menuOpen">Menu</button>
+            <span class="topbar-spacer"></span>
+            <button type="button" class="voice-toggle" id="voiceToggle" title="Toggle voice narration" aria-pressed="true">
+                <span class="voice-led"></span>
+                Voice ON
+            </button>
+        </header>
+
+        <main>
+            <section class="section diagnostics-section">
+                <div class="section-header">
+                    <span class="section-index">05</span>
+                    <h2>Diagnostics console</h2>
+                    <p class="section-tag">Model assessment · Open Imaging Lab to run a scan</p>
+                </div>
+
+                <div class="diag-layout">
+                    <div class="panel glass diag-panel">
+                        <h3>Assessment output</h3>
+                        <p id="resultText" class="result-main">Awaiting a lab run…</p>
+                        <p class="result-meta" id="resultMeta">No inference yet.</p>
+
+                        <div style="margin-top:1rem;">
+                            <h3 style="font-size:0.75rem;margin-bottom:0.75rem;">Imaging preview</h3>
+                            <div style="display:grid;grid-template-columns:1fr;gap:0.75rem;">
+                                <div>
+                                    <p class="result-meta" style="margin-top:0;">Uploaded CT scan</p>
+                                    <img id="uploadedScan" class="scan-preview" alt="Uploaded CT scan">
+                                </div>
+                                <div id="heatmapSection" style="display:none;">
+                                    <p class="result-meta" style="margin-top:0;">Heatmap overlay (Grad-CAM)</p>
+                                    <img id="heatmapOverlay" class="scan-preview" alt="Heatmap overlay">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:1rem;">
+                            <p class="result-meta" id="strokeVerdict"></p>
+                            <p class="result-meta" id="strokeType"></p>
+                        </div>
+
+                        <div style="margin-top:1.25rem;">
+                            <h3 style="font-size:0.85rem;margin-bottom:0.75rem;">Medical Guidance &amp; Precautions</h3>
+                            <div id="guidanceContent" class="result-meta" style="color:var(--text-muted);"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel glass diag-panel">
+                        <h3>Voice transcript</h3>
+                        <p class="ai-voice-text" id="aiVoiceText" style="min-height:4em;text-align:left">Run an analysis from the Imaging Lab to populate this panel.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>© 2026 N.E.U.R.A · Educational UI · Not for clinical use</p>
+        </footer>
+    </div>
+
+    <div class="floating-assistant" id="floatingAssistant" aria-hidden="true">
+        <div class="floating-sphere-wrap">
+            <div class="floating-ring" aria-hidden="true"></div>
+            <div class="floating-sphere" id="floatingSphere"></div>
+        </div>
+        <p class="floating-caption" id="floatingCaption">Neura</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

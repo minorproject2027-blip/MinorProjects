@@ -1,0 +1,48 @@
+# ===== Python / ML =====
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Model and dataset artifacts (optional - uncomment if needed)
+# ml-model/dataset/
+# *.h5
+# *.keras
+# *.ckpt
+# *.pth
+# *.pt
+
+# ===== Java / Spring Boot =====
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+
+# ===== IDE / OS =====
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.sts4-cache/
+Thumbs.db
+Desktop.ini
+
+# ===== Logs / temp =====
+*.log
+logs/
+tmp/
+temp/
+
